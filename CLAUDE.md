@@ -8,12 +8,8 @@ Innoventa Central — the shared-platform service sibling to `Innoventa`, `Monet
 a part of any of them. It hosts cross-product concerns that don't belong to one app: **translations**
 (UI copy for every product, one shared table) and the **AI Assistant gateway** (a thin pass-through to
 an LLM provider, so each product's own AI features never touch a provider API key directly). The
-reasoning for a new service rather than folding this into `Identity` is recorded in `PLAN.md`'s "Why a
-new service, not a bigger Identity" section — short version: Identity is security-sensitive
+reasoning for a new service rather than folding this into `Identity`: Identity is security-sensitive
 (signing keys, password hashes) and this isn't, so they stay separate blast radii.
-
-Read `PLAN.md` first for the original design intent and reasoning behind the security model below —
-this file documents what's actually built and how to work in it day to day.
 
 ## Build & Run
 
@@ -82,8 +78,7 @@ one table serves every consuming product's UI copy:
   .../{language}` edits one row's value, `DELETE` removes a language row or an entire key.
 
 Schema: `V000001__translations.sql` creates the table, `V000002__seed_translations.sql` seeds it with
-the rows migrated out of `moneta.translations` (same values, not re-invented copy) — see `PLAN.md`'s
-"Data migration" section for how that move was done.
+the rows migrated out of `moneta.translations` (same values, not re-invented copy).
 
 ## AI Assistant Gateway
 
@@ -145,8 +140,7 @@ one (see Security Model).
 ## UI
 
 Forked from `Moneta/UI`'s shell (theme system, layout, shadcn primitives, auth wiring) with every
-business-domain page dropped — see `PLAN.md`'s "UI" section for exactly what was kept vs. removed and
-why. Current pages: `DashboardPage`, `TranslationsPage` (the admin workflow above),
+business-domain page dropped. Current pages: `DashboardPage`, `TranslationsPage` (the admin workflow above),
 `AiProvidersPage` (the admin workflow above), `AppearanceSettingsPage`. Build output goes to a plain
 Vite `dist/` (no `frontend-maven-plugin` integration here, unlike `Identity/UI` — this UI is served
 and deployed separately, not bundled into the backend's own JAR).

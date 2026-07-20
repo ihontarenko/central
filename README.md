@@ -111,7 +111,4 @@ Key environment variables (see `application.yml` for the full list and defaults)
 ## Further Reading
 
 `CLAUDE.md` in this directory documents the internal wiring (security model, migrations, the AI
-gateway's pass-through contract) for anyone extending this service. `PLAN.md` is the original design
-document — read it for the *why* behind decisions like "why a new service, not a bigger Identity" and
-the translations data-migration plan; `CLAUDE.md` reflects what's actually built today where the two
-diverge.
+gateway's pass-through contract) for anyone extending this service.
