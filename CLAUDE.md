@@ -15,8 +15,7 @@ reasoning for a new service rather than folding this into `Identity`: Identity i
 
 ```bash
 mvn clean package -DskipTests
-mvn spring-boot:run              # H2 dev profile, default — listens on port 9095
-mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+mvn spring-boot:run              # MySQL, the no-flag default — listens on port 9095
 mvn spring-boot:run -Dspring-boot.run.profiles=postgresql
 
 cd UI && npm run dev              # Vite dev server on port 5040, proxies /api to :9095
@@ -34,9 +33,10 @@ Hibernate + Flyway, MapStruct + Lombok, records as DTOs — minus Spring Authori
 this service is a **Resource Server only**, the same role Innoventa and Moneta already play relative
 to Identity. `groupId net.innoventa`, `artifactId central-api`, package `net.innoventa.central`.
 
-MySQL is the default profile here (unlike Identity's H2-first convention) — see
-`application.yml`'s header comment for why: a throwaway local H2 default silently hid a real config
-bug once already (mismatched db/user defaults on the `mysql` profile).
+MySQL is the default, as it now is everywhere in this workspace — Central was simply the first to get
+there. See `application.yml`'s header comment for why: a throwaway local H2 default silently hid a
+real config bug once already (mismatched db/user defaults on the old `mysql` profile). H2 is gone
+entirely now; PostgreSQL remains as the opt-in `postgresql` profile.
 
 ## Security Model
 
@@ -120,7 +120,7 @@ rotate a key or switch models:
 
 ## Database Migrations
 
-Flyway only, `ddl-auto: validate`, three-dialect convention (`db/migration/{h2,mysql,postgresql}/`)
+Flyway only, `ddl-auto: validate`, two-dialect convention (`db/migration/{mysql,postgresql}/`)
 matching `Innoventa/BE` and `Identity`. Current schema is deliberately small and consolidated —
 `V000001` (translations), `V000002` (seed data), `V000003` (AI provider configuration) — with no
 `ALTER TABLE` anywhere in the history. This is a rewritten-clean migration set (earlier development

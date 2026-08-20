@@ -28,4 +28,7 @@ output/
 *public.properties
 *.db
 
-/H2
+/BE/H2
+
+# Built SPA — the frontend-maven-plugin (see BE/pom.xml) rebuilds this from Central/UI on every build.
+/BE/src/main/resources/static/

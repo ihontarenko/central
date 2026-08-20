@@ -8,6 +8,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+# frontend-maven-plugin downloads a pinned Node/npm here (see the backend pom.xml)
+node
 dist
 dist-ssr
 *.local
